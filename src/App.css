@@ -1,0 +1,26 @@
+.portfolio-shell {
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  min-height: 100svh;
+  overflow-x: clip;
+}
+
+.portfolio-container {
+  width: min(100% - 2rem, 72rem);
+  margin-inline: auto;
+}
+
+.site-header,
+.site-footer {
+  border-color: var(--color-border);
+}
+
+.site-main {
+  min-height: 0;
+}
+
+@media (min-width: 640px) {
+  .portfolio-container {
+    width: min(100% - 3rem, 72rem);
+  }
+}
