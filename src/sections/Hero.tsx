@@ -57,7 +57,7 @@ function Hero() {
           </span>
 
           <h1 id="hero-title" className="mt-7 max-w-3xl text-5xl font-bold tracking-[-0.045em] text-portfolio-text sm:text-6xl lg:text-7xl xl:text-[5.15rem] xl:leading-[0.98]">
-            Abdulrahman <span className="text-portfolio-primary">Ghanem</span>
+            Abdalrhman <span className="text-portfolio-primary">Ghanem</span>
           </h1>
           <p className="mt-5 text-xl font-medium text-portfolio-primary-strong sm:text-2xl">Full Stack Developer</p>
           <p className="mt-6 max-w-2xl text-base leading-8 text-portfolio-text-muted sm:text-lg">

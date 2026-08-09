@@ -31,7 +31,7 @@ function Footer() {
   return (
     <footer className="site-footer border-t border-portfolio-border py-7">
       <div className="portfolio-container flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
-        <p className="text-sm text-portfolio-text-muted">© {new Date().getFullYear()} Abdulrahman Ghanem.</p>
+        <p className="text-sm text-portfolio-text-muted">© {new Date().getFullYear()} Abdalrhman Ghanem.</p>
         <div className="flex items-center gap-2" aria-label="Social links">
           {socialLinks.map((link) => {
             const Icon = link.icon

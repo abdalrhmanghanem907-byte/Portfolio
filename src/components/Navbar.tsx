@@ -35,7 +35,7 @@ function Navbar() {
             &lt;AG/&gt;
           </span>
           <span className="hidden text-sm font-medium tracking-wide text-portfolio-text sm:inline">
-            Abdulrahman Ghanem
+            Abdalrhman Ghanem
           </span>
         </a>
 

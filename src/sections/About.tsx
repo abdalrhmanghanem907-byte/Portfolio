@@ -31,7 +31,7 @@ function About() {
             transition={{ duration: 0.55 }}
           >
             <p className="text-lg leading-8 text-portfolio-text-muted sm:text-xl sm:leading-9">
-              I&apos;m <span className="font-medium text-portfolio-text">Abdulrahman Ghanem</span>, a Full Stack Developer focused on building scalable web applications that feel clear, fast and purposeful.
+              I&apos;m <span className="font-medium text-portfolio-text">Abdalrhman Ghanem</span>, a Full Stack Developer focused on building scalable web applications that feel clear, fast and purposeful.
             </p>
             <p className="mt-5 leading-8 text-portfolio-text-muted">
               I work across React, TypeScript, JavaScript and Tailwind CSS to create polished modern UI/UX, and use Node.js and Laravel to build dependable backend APIs. I care about clean code, thoughtful architecture and solving real problems with practical solutions.
