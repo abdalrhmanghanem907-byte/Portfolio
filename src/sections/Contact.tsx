@@ -110,6 +110,7 @@ function Contact() {
                   name="name"
                   autoComplete="name"
                   required
+                  maxLength={100}
                   placeholder="Your name"
                   className="h-11 rounded-md border border-portfolio-border bg-portfolio-bg/50 px-3 text-sm text-portfolio-text outline-none placeholder:text-portfolio-text-muted/70 transition-colors focus:border-portfolio-primary focus:ring-2 focus:ring-portfolio-primary/20"
                 />
@@ -121,6 +122,7 @@ function Contact() {
                   name="email"
                   autoComplete="email"
                   required
+                  maxLength={254}
                   placeholder="you@example.com"
                   className="h-11 rounded-md border border-portfolio-border bg-portfolio-bg/50 px-3 text-sm text-portfolio-text outline-none placeholder:text-portfolio-text-muted/70 transition-colors focus:border-portfolio-primary focus:ring-2 focus:ring-portfolio-primary/20"
                 />
@@ -132,6 +134,7 @@ function Contact() {
               <textarea
                 name="message"
                 required
+                maxLength={2000}
                 rows={6}
                 placeholder="Tell me a little about your project..."
                 className="resize-y rounded-md border border-portfolio-border bg-portfolio-bg/50 px-3 py-3 text-sm text-portfolio-text outline-none placeholder:text-portfolio-text-muted/70 transition-colors focus:border-portfolio-primary focus:ring-2 focus:ring-portfolio-primary/20"
