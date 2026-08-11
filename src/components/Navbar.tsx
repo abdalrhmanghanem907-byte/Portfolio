@@ -1,6 +1,9 @@
 import { AnimatePresence, motion } from 'framer-motion'
 import { Download, Menu, X } from 'lucide-react'
 import { useState } from 'react'
+import { ButtonLink } from './Button'
+import { CV_DOWNLOAD_LABEL, CV_DOWNLOAD_PATH } from '../lib/links'
+import { focusRing } from '../lib/styles'
 
 const navigationItems = [
   { label: 'About', href: '#about' },
@@ -44,25 +47,27 @@ function Navbar() {
             <a
               key={item.href}
               href={item.href}
-              className="text-sm text-portfolio-text-muted transition-colors hover:text-portfolio-primary focus-visible:rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-portfolio-primary"
+              className={`text-sm text-portfolio-text-muted transition-colors hover:text-portfolio-primary focus-visible:rounded-sm ${focusRing}`}
             >
               {item.label}
             </a>
           ))}
         </div>
 
-        <a
-          href="/Abdalrhman-Ghanem-CV.pdf"
+        <ButtonLink
+          href={CV_DOWNLOAD_PATH}
           download
-          className="hidden items-center gap-2 rounded-md bg-portfolio-primary px-4 py-2 text-sm font-semibold text-slate-950 transition-transform hover:-translate-y-0.5 hover:bg-portfolio-primary-strong focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-portfolio-primary focus-visible:ring-offset-2 focus-visible:ring-offset-portfolio-bg md:inline-flex"
+          display="hidden md:inline-flex"
+          withRingOffset
+          className="transition-transform hover:-translate-y-0.5"
         >
           <Download size={16} aria-hidden="true" />
-          Download CV
-        </a>
+          {CV_DOWNLOAD_LABEL}
+        </ButtonLink>
 
         <button
           type="button"
-          className="inline-flex rounded-md p-2 text-portfolio-text transition-colors hover:bg-white/5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-portfolio-primary lg:hidden"
+          className={`inline-flex rounded-md p-2 text-portfolio-text transition-colors hover:bg-white/5 lg:hidden ${focusRing}`}
           aria-label={isMenuOpen ? 'Close navigation menu' : 'Open navigation menu'}
           aria-expanded={isMenuOpen}
           aria-controls="mobile-navigation"
@@ -88,20 +93,20 @@ function Navbar() {
                   key={item.href}
                   href={item.href}
                   onClick={closeMenu}
-                  className="rounded-md px-3 py-2.5 text-sm text-portfolio-text-muted transition-colors hover:bg-white/5 hover:text-portfolio-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-portfolio-primary"
+                  className={`rounded-md px-3 py-2.5 text-sm text-portfolio-text-muted transition-colors hover:bg-white/5 hover:text-portfolio-primary ${focusRing}`}
                 >
                   {item.label}
                 </a>
               ))}
-              <a
-                href="/Abdalrhman-Ghanem-CV.pdf"
+              <ButtonLink
+                href={CV_DOWNLOAD_PATH}
                 download
                 onClick={closeMenu}
-                className="mt-2 inline-flex items-center justify-center gap-2 rounded-md bg-portfolio-primary px-4 py-2.5 text-sm font-semibold text-slate-950 transition-colors hover:bg-portfolio-primary-strong focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-portfolio-primary"
+                className="mt-2 py-2.5 transition-colors"
               >
                 <Download size={16} aria-hidden="true" />
-                Download CV
-              </a>
+                {CV_DOWNLOAD_LABEL}
+              </ButtonLink>
             </div>
           </motion.div>
         )}

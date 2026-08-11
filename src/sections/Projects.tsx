@@ -1,6 +1,12 @@
 import { motion } from 'framer-motion'
 import { ArrowUpRight, Code2, ExternalLink, GitBranch, ShoppingBag, SquareTerminal } from 'lucide-react'
+import SectionHeading from '../components/SectionHeading'
+import TagList from '../components/TagList'
+import { ButtonLink } from '../components/Button'
 import { projects } from '../data/projects'
+import { cn } from '../lib/classNames'
+import { cardHover, reveal, staggerDelay } from '../lib/motion'
+import { cardSurface, focusRing } from '../lib/styles'
 import type { PortfolioProject } from '../types/portfolio'
 
 const projectVisuals: Record<PortfolioProject['visual'], typeof ShoppingBag> = {
@@ -31,23 +37,17 @@ function Projects() {
   return (
     <section id="projects" className="py-20 sm:py-28" aria-labelledby="projects-title">
       <div className="portfolio-container">
-        <motion.div
-          initial={{ opacity: 0, y: 16 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.25 }}
-          transition={{ duration: 0.5 }}
+        <SectionHeading
+          eyebrow="03 / Selected work"
+          title="Featured Projects"
+          titleId="projects-title"
           className="flex flex-col justify-between gap-5 sm:flex-row sm:items-end"
-        >
-          <div>
-            <p className="font-mono text-sm text-portfolio-primary">03 / Selected work</p>
-            <h2 id="projects-title" className="mt-3 text-3xl font-bold tracking-tight text-portfolio-text sm:text-4xl">
-              Featured Projects
-            </h2>
-          </div>
-          <p className="max-w-md text-sm leading-6 text-portfolio-text-muted sm:text-right">
-            A selection of product-focused work across frontend systems and full stack applications.
-          </p>
-        </motion.div>
+          aside={
+            <p className="max-w-md text-sm leading-6 text-portfolio-text-muted sm:text-right">
+              A selection of product-focused work across frontend systems and full stack applications.
+            </p>
+          }
+        />
 
         <div className="mt-12 grid gap-5 md:grid-cols-2 xl:grid-cols-3">
           {projects.map((project, index) => {
@@ -57,12 +57,9 @@ function Projects() {
             return (
               <motion.article
                 key={project.name}
-                initial={{ opacity: 0, y: 24 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, amount: 0.15 }}
-                transition={{ duration: 0.45, delay: index * 0.1 }}
-                whileHover={{ y: -6 }}
-                className="group flex overflow-hidden rounded-2xl border border-portfolio-border bg-portfolio-surface/55 shadow-xl shadow-slate-950/10 backdrop-blur-xl transition-colors hover:border-portfolio-primary/35"
+                {...reveal({ y: 24, duration: 0.45, delay: staggerDelay(index), amount: 0.15 })}
+                whileHover={cardHover}
+                className={cn(cardSurface, 'group flex overflow-hidden rounded-2xl bg-portfolio-surface/55 shadow-xl shadow-slate-950/10 hover:border-portfolio-primary/35')}
               >
                 <div className="flex w-full flex-col">
                   <div className="relative aspect-[16/9] overflow-hidden border-b border-portfolio-border bg-[linear-gradient(135deg,rgba(12,27,45,0.96),rgba(7,17,31,0.99))] p-5">
@@ -101,44 +98,44 @@ function Projects() {
                     </div>
                     <p className="mt-3 text-sm leading-6 text-portfolio-text-muted">{project.description}</p>
 
-                    <ul className="mt-6 flex flex-wrap gap-2" aria-label={`${project.name} technologies`}>
-                      {project.technologies.map((technology) => (
-                        <li key={technology}>
-                          <span className="rounded-full border border-portfolio-primary/15 bg-portfolio-primary/[0.06] px-2.5 py-1 text-xs font-medium text-portfolio-text-muted transition-colors group-hover:border-portfolio-primary/30 group-hover:text-portfolio-text">
-                            {technology}
-                          </span>
-                        </li>
-                      ))}
-                    </ul>
+                    <TagList
+                      items={project.technologies}
+                      label={`${project.name} technologies`}
+                      className="mt-6"
+                      interactive
+                    />
 
                     {(project.githubUrl || project.liveUrl) && (
                       <div className="mt-7 flex flex-wrap gap-2">
                         {project.githubUrl && (
-                          <a
+                          <ButtonLink
                             href={project.githubUrl}
-                            className="inline-flex items-center gap-2 rounded-md border border-portfolio-border px-3 py-2 text-xs font-semibold text-portfolio-text transition-colors hover:border-portfolio-primary/40 hover:text-portfolio-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-portfolio-primary"
+                            variant="outline"
+                            size="sm"
+                            className="transition-colors"
                             aria-label={`View ${project.name} source on GitHub`}
                           >
                             <GitBranch size={15} aria-hidden="true" />
                             GitHub
-                          </a>
+                          </ButtonLink>
                         )}
                         {project.liveUrl && (
-                          <a
+                          <ButtonLink
                             href={project.liveUrl}
-                            className="inline-flex items-center gap-2 rounded-md bg-portfolio-primary px-3 py-2 text-xs font-semibold text-slate-950 transition-colors hover:bg-portfolio-primary-strong focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-portfolio-primary"
+                            size="sm"
+                            className="transition-colors"
                             aria-label={`View ${project.name} live demo`}
                           >
                             Live Demo
                             <ExternalLink size={15} aria-hidden="true" />
-                          </a>
+                          </ButtonLink>
                         )}
                       </div>
                     )}
                     {project.caseStudyUrl && (
                       <a
                         href={project.caseStudyUrl}
-                        className="mt-6 inline-flex w-fit items-center gap-2 text-sm font-semibold text-portfolio-primary transition-colors hover:text-portfolio-primary-strong focus-visible:rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-portfolio-primary"
+                        className={`mt-6 inline-flex w-fit items-center gap-2 text-sm font-semibold text-portfolio-primary transition-colors hover:text-portfolio-primary-strong focus-visible:rounded-sm ${focusRing}`}
                         aria-label={`View ${project.name} case study`}
                       >
                         View Case Study

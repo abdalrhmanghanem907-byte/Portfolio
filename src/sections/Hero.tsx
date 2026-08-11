@@ -1,6 +1,8 @@
 import { motion } from 'framer-motion'
 import { ArrowDownRight, Braces, Code2, Download, Server, Sparkles } from 'lucide-react'
 import portrait from '../assets/abdulrahman-ghanem-portrait.jpeg'
+import { CV_DOWNLOAD_LABEL, CV_DOWNLOAD_PATH } from '../lib/links'
+import { buttonClasses, focusRingOffset } from '../lib/styles'
 
 const technologies = [
   { name: 'React', icon: Braces, position: 'left-0 top-[17%] sm:-left-8' },
@@ -9,7 +11,13 @@ const technologies = [
   { name: 'Laravel', icon: Sparkles, position: 'bottom-[8%] right-0 sm:-right-8' },
 ] as const
 
-const codeParticles = ['<>', '{ }', '=>', '</>', '01']
+const codeParticles = [
+  { glyph: '<>', position: 'left-[8%] top-[22%]' },
+  { glyph: '{ }', position: 'right-[13%] top-[17%]' },
+  { glyph: '=>', position: 'left-[43%] top-[13%]' },
+  { glyph: '</>', position: 'left-[18%] bottom-[16%]' },
+  { glyph: '01', position: 'right-[6%] bottom-[24%]' },
+] as const
 
 function Hero() {
   return (
@@ -28,19 +36,13 @@ function Hero() {
       />
       {codeParticles.map((particle, index) => (
         <motion.span
-          key={particle}
+          key={particle.glyph}
           aria-hidden="true"
           animate={{ y: [0, -12, 0], opacity: [0.16, 0.36, 0.16] }}
           transition={{ duration: 5 + index, repeat: Infinity, ease: 'easeInOut', delay: index * 0.45 }}
-          className={`pointer-events-none absolute -z-10 hidden font-mono text-xs text-portfolio-primary/50 lg:block ${[
-            'left-[8%] top-[22%]',
-            'right-[13%] top-[17%]',
-            'left-[43%] top-[13%]',
-            'left-[18%] bottom-[16%]',
-            'right-[6%] bottom-[24%]',
-          ][index]}`}
+          className={`pointer-events-none absolute -z-10 hidden font-mono text-xs text-portfolio-primary/50 lg:block ${particle.position}`}
         >
-          {particle}
+          {particle.glyph}
         </motion.span>
       ))}
 
@@ -69,20 +71,20 @@ function Hero() {
               href="#projects"
               whileHover={{ y: -3, scale: 1.01 }}
               whileTap={{ scale: 0.98 }}
-              className="inline-flex items-center justify-center gap-2 rounded-md bg-portfolio-primary px-5 py-3 text-sm font-semibold text-slate-950 shadow-lg shadow-cyan-950/25 transition-colors hover:bg-portfolio-primary-strong focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-portfolio-primary focus-visible:ring-offset-2 focus-visible:ring-offset-portfolio-bg"
+              className={buttonClasses({ size: 'lg', withRingOffset: true, className: 'shadow-lg shadow-cyan-950/25 transition-colors' })}
             >
               View Projects
               <ArrowDownRight size={17} aria-hidden="true" />
             </motion.a>
             <motion.a
-              href="/Abdalrhman-Ghanem-CV.pdf"
+              href={CV_DOWNLOAD_PATH}
               download
               whileHover={{ y: -3, scale: 1.01 }}
               whileTap={{ scale: 0.98 }}
-              className="inline-flex items-center justify-center gap-2 rounded-md border border-portfolio-border bg-white/[0.03] px-5 py-3 text-sm font-semibold text-portfolio-text backdrop-blur-sm transition-colors hover:border-portfolio-primary/40 hover:bg-white/[0.06] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-portfolio-primary focus-visible:ring-offset-2 focus-visible:ring-offset-portfolio-bg"
+              className={`inline-flex items-center justify-center gap-2 rounded-md border border-portfolio-border bg-white/[0.03] px-5 py-3 text-sm font-semibold text-portfolio-text backdrop-blur-sm transition-colors hover:border-portfolio-primary/40 hover:bg-white/[0.06] ${focusRingOffset}`}
             >
               <Download size={17} aria-hidden="true" />
-              Download CV
+              {CV_DOWNLOAD_LABEL}
             </motion.a>
           </div>
         </motion.div>

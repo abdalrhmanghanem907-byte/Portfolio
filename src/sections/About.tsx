@@ -1,5 +1,9 @@
 import { motion } from 'framer-motion'
 import { CodeXml, FolderCheck, GraduationCap, Layers3, Sparkles, UserRound } from 'lucide-react'
+import SectionHeading from '../components/SectionHeading'
+import { cn } from '../lib/classNames'
+import { reveal, staggerDelay } from '../lib/motion'
+import { iconBadge } from '../lib/styles'
 
 const statistics = [
   { label: 'Projects Completed', value: '10+', icon: FolderCheck },
@@ -11,25 +15,10 @@ function About() {
   return (
     <section id="about" className="py-20 sm:py-28" aria-labelledby="about-title">
       <div className="portfolio-container">
-        <motion.div
-          initial={{ opacity: 0, y: 16 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.25 }}
-          transition={{ duration: 0.5 }}
-        >
-          <p className="font-mono text-sm text-portfolio-primary">01 / About</p>
-          <h2 id="about-title" className="mt-3 text-3xl font-bold tracking-tight text-portfolio-text sm:text-4xl">
-            About Me
-          </h2>
-        </motion.div>
+        <SectionHeading eyebrow="01 / About" title="About Me" titleId="about-title" />
 
         <div className="mt-12 grid items-start gap-10 lg:grid-cols-[minmax(0,1.1fr)_minmax(20rem,0.9fr)] lg:gap-16">
-          <motion.div
-            initial={{ opacity: 0, x: -18 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true, amount: 0.2 }}
-            transition={{ duration: 0.55 }}
-          >
+          <motion.div {...reveal({ x: -18, duration: 0.55, amount: 0.2 })}>
             <p className="text-lg leading-8 text-portfolio-text-muted sm:text-xl sm:leading-9">
               I&apos;m <span className="font-medium text-portfolio-text">Abdalrhman Ghanem</span>, a Full Stack Developer focused on building scalable web applications that feel clear, fast and purposeful.
             </p>
@@ -52,10 +41,7 @@ function About() {
                 return (
                   <motion.div
                     key={statistic.label}
-                    initial={{ opacity: 0, y: 12 }}
-                    whileInView={{ opacity: 1, y: 0 }}
-                    viewport={{ once: true, amount: 0.2 }}
-                    transition={{ duration: 0.35, delay: index * 0.08 }}
+                    {...reveal({ y: 12, duration: 0.35, delay: staggerDelay(index, 0.08), amount: 0.2 })}
                     className="rounded-xl border border-portfolio-border bg-portfolio-surface/50 p-4 backdrop-blur-sm"
                   >
                     <Icon size={18} className="text-portfolio-primary" aria-hidden="true" />
@@ -68,14 +54,11 @@ function About() {
           </motion.div>
 
           <motion.aside
-            initial={{ opacity: 0, x: 18 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true, amount: 0.2 }}
-            transition={{ duration: 0.55, delay: 0.08 }}
+            {...reveal({ x: 18, duration: 0.55, delay: 0.08, amount: 0.2 })}
             className="rounded-2xl border border-portfolio-border bg-portfolio-surface/60 p-6 shadow-xl shadow-cyan-950/15 backdrop-blur-xl sm:p-7"
             aria-label="Professional profile"
           >
-            <div className="flex size-11 items-center justify-center rounded-xl bg-portfolio-primary/10 text-portfolio-primary">
+            <div className={cn(iconBadge, 'size-11')}>
               <UserRound size={22} aria-hidden="true" />
             </div>
             <dl className="mt-7 space-y-6">
