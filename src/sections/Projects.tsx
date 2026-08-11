@@ -116,6 +116,8 @@ function Projects() {
                         {project.githubUrl && (
                           <a
                             href={project.githubUrl}
+                            target="_blank"
+                            rel="noopener noreferrer"
                             className="inline-flex items-center gap-2 rounded-md border border-portfolio-border px-3 py-2 text-xs font-semibold text-portfolio-text transition-colors hover:border-portfolio-primary/40 hover:text-portfolio-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-portfolio-primary"
                             aria-label={`View ${project.name} source on GitHub`}
                           >
@@ -126,6 +128,8 @@ function Projects() {
                         {project.liveUrl && (
                           <a
                             href={project.liveUrl}
+                            target="_blank"
+                            rel="noopener noreferrer"
                             className="inline-flex items-center gap-2 rounded-md bg-portfolio-primary px-3 py-2 text-xs font-semibold text-slate-950 transition-colors hover:bg-portfolio-primary-strong focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-portfolio-primary"
                             aria-label={`View ${project.name} live demo`}
                           >
@@ -138,6 +142,8 @@ function Projects() {
                     {project.caseStudyUrl && (
                       <a
                         href={project.caseStudyUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
                         className="mt-6 inline-flex w-fit items-center gap-2 text-sm font-semibold text-portfolio-primary transition-colors hover:text-portfolio-primary-strong focus-visible:rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-portfolio-primary"
                         aria-label={`View ${project.name} case study`}
                       >
