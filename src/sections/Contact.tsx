@@ -1,6 +1,6 @@
 import { motion } from 'framer-motion'
 import { ArrowUpRight, GitBranch, Mail, Network, Send, type LucideIcon } from 'lucide-react'
-import { type FormEvent } from 'react'
+import { useState, type FormEvent } from 'react'
 
 interface ContactMethod {
   label: string
@@ -28,10 +28,52 @@ const contactMethods: ContactMethod[] = [
   },
 ]
 
+const contactEndpoint = import.meta.env.VITE_CONTACT_ENDPOINT
+const contactEmail = 'abdalrhmanghanem907@gmail.com'
+
+type SubmitStatus = { state: 'idle' | 'sending' } | { state: 'sent' | 'failed'; message: string }
+
 function Contact() {
-  function handleSubmit(event: FormEvent<HTMLFormElement>) {
+  const [status, setStatus] = useState<SubmitStatus>({ state: 'idle' })
+
+  async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault()
-    // A future email service submission will be integrated here.
+
+    const form = event.currentTarget
+    const formData = new FormData(form)
+
+    if (!contactEndpoint) {
+      const name = String(formData.get('name') ?? '')
+      const message = String(formData.get('message') ?? '')
+      const mailto = `mailto:${contactEmail}?subject=${encodeURIComponent(`Portfolio enquiry from ${name}`)}&body=${encodeURIComponent(message)}`
+
+      window.location.href = mailto
+      setStatus({ state: 'sent', message: `Opening your email client to send this message to ${contactEmail}.` })
+      return
+    }
+
+    setStatus({ state: 'sending' })
+
+    try {
+      const response = await fetch(contactEndpoint, {
+        method: 'POST',
+        headers: { Accept: 'application/json' },
+        body: formData,
+      })
+
+      if (!response.ok) {
+        throw new Error(`The message service responded with ${response.status} ${response.statusText}.`)
+      }
+
+      form.reset()
+      setStatus({ state: 'sent', message: 'Thanks for reaching out, your message was sent successfully.' })
+    } catch (error) {
+      console.error('Contact form submission failed:', error)
+      setStatus({
+        state: 'failed',
+        message: `${error instanceof Error ? error.message : 'The message could not be sent.'} Please email ${contactEmail} directly.`,
+      })
+    }
   }
 
   return (
@@ -140,11 +182,20 @@ function Contact() {
 
             <button
               type="submit"
-              className="mt-6 inline-flex items-center justify-center gap-2 rounded-md bg-portfolio-primary px-5 py-3 text-sm font-semibold text-slate-950 transition-transform hover:-translate-y-0.5 hover:bg-portfolio-primary-strong focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-portfolio-primary focus-visible:ring-offset-2 focus-visible:ring-offset-portfolio-bg"
+              disabled={status.state === 'sending'}
+              className="mt-6 inline-flex disabled:cursor-not-allowed disabled:opacity-60 items-center justify-center gap-2 rounded-md bg-portfolio-primary px-5 py-3 text-sm font-semibold text-slate-950 transition-transform hover:-translate-y-0.5 hover:bg-portfolio-primary-strong focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-portfolio-primary focus-visible:ring-offset-2 focus-visible:ring-offset-portfolio-bg"
             >
-              Send Message
+              {status.state === 'sending' ? 'Sending...' : 'Send Message'}
               <Send size={16} aria-hidden="true" />
             </button>
+
+            <p
+              role={status.state === 'failed' ? 'alert' : 'status'}
+              aria-live="polite"
+              className={`mt-4 min-h-5 text-sm ${status.state === 'failed' ? 'text-rose-300' : 'text-portfolio-primary'}`}
+            >
+              {status.state === 'sent' || status.state === 'failed' ? status.message : ''}
+            </p>
           </motion.form>
         </div>
       </div>
